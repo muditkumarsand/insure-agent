@@ -1,0 +1,6 @@
+{
+  "name": "InsurAgentic BI - SQL Server Multi-Agent & Power BI Platform",
+  "description": "Multi-agent architecture connecting insurance SQL Server endpoints to generate Power BI reports, DAX modeling, T-SQL execution, and automated actuarial insights across claims, policies, products, and customer demographics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
