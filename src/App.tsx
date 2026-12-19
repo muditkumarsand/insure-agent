@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { TopNavBar } from './components/header/TopNavBar';
+import { TopNavBar, AppView } from './components/header/TopNavBar';
 import { PowerBiRibbon } from './components/powerbi/PowerBiRibbon';
 import { PowerBiCanvas, ReportPage } from './components/powerbi/PowerBiCanvas';
 import { PowerBiFilterSlicers, SlicerState } from './components/powerbi/PowerBiFilterSlicers';
@@ -7,13 +7,14 @@ import { PowerBiFieldsPane } from './components/powerbi/PowerBiFieldsPane';
 import { AgentMeshVisualizer } from './components/agents/AgentMeshVisualizer';
 import { SqlServerStudio } from './components/sql/SqlServerStudio';
 import { GlossaryView } from './components/glossary/GlossaryView';
+import { AwsArchitectureView } from './components/architecture/AwsArchitectureView';
 import { DaxCodeModal } from './components/modals/DaxCodeModal';
 import { PbidsModal } from './components/modals/PbidsModal';
 import { DataSourceManagerModal } from './components/modals/DataSourceManagerModal';
 import { MultiAgentExecutionPlan } from './types/insurance';
 
 export default function App() {
-  const [activeView, setActiveView] = useState<'powerbi' | 'agents' | 'sql' | 'glossary'>('powerbi');
+  const [activeView, setActiveView] = useState<AppView>('powerbi');
   const [activeReportPage, setActiveReportPage] = useState<ReportPage>('overview');
 
   // Multi-Agent Execution State (Synchronized with Power BI)
@@ -158,6 +159,11 @@ export default function App() {
         {/* VIEW 4: ACTUARIAL GLOSSARY */}
         {activeView === 'glossary' && (
           <GlossaryView />
+        )}
+
+        {/* VIEW 5: AWS CLOUD ARCHITECTURE */}
+        {activeView === 'architecture' && (
+          <AwsArchitectureView />
         )}
       </main>
 

@@ -1,9 +1,11 @@
 import React from 'react';
-import { Database, BarChart3, Bot, Network, FileCode, CheckCircle2 } from 'lucide-react';
+import { Database, BarChart3, Bot, FileCode, Cloud } from 'lucide-react';
+
+export type AppView = 'powerbi' | 'agents' | 'sql' | 'glossary' | 'architecture';
 
 interface TopNavBarProps {
-  activeView: 'powerbi' | 'agents' | 'sql' | 'glossary';
-  onSelectView: (view: 'powerbi' | 'agents' | 'sql' | 'glossary') => void;
+  activeView: AppView;
+  onSelectView: (view: AppView) => void;
   onOpenNewQuery: () => void;
 }
 
@@ -24,8 +26,8 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
         </span>
       </div>
 
-      {/* Zone 2: 4-5 clean single-line text navigation links */}
-      <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+      {/* Zone 2: 5 clean single-line text navigation links */}
+      <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
         <button
           onClick={() => onSelectView('powerbi')}
           className={`flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 hover:text-white ${
@@ -63,7 +65,17 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
           }`}
         >
           <FileCode className="w-4 h-4" />
-          <span>Semantic DAX Models</span>
+          <span>Semantic DAX</span>
+        </button>
+
+        <button
+          onClick={() => onSelectView('architecture')}
+          className={`flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 hover:text-white ${
+            activeView === 'architecture' ? 'text-amber-400 font-semibold border-b-2 border-amber-400 pb-0.5' : 'text-slate-300'
+          }`}
+        >
+          <Cloud className="w-4 h-4" />
+          <span>AWS Architecture</span>
         </button>
       </nav>
 
